@@ -197,17 +197,73 @@ input.big{height:56px;font-size:19px}
 .empty{padding:22px 16px;color:var(--mut);text-align:center;font-size:15px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{@page{size:A4;margin:10mm}html,body{background:#fff}body>*:not(#pr){display:none!important}#pr{display:block}#pr .sheet{width:auto;padding:0}}
+
+/* ---- v7: calm, consistent ---- */
+:root{--spring:cubic-bezier(.2,.8,.2,1)}
+@keyframes fadeIn{from{opacity:0}}
+.step.on,.step.on.bk{animation:fadeIn .2s ease both}
+.flip{animation:fadeIn .25s ease}
+.toast.show{animation:fadeIn .2s ease}
+.box{animation:fadeIn .18s ease}
+.ov{animation:fadeIn .18s ease}
+.ddl{animation:fadeIn .12s ease}
+.clist li,.warn{animation:none}
+.rip{display:none}
+.btn:active,.chip:active,.cbtn:active{transform:scale(.98)}
+.rail li.on .n{transform:none;box-shadow:none}
+.rail .n{transition:background .2s,border-color .2s,color .2s}
+.ttl{flex:1;min-width:0}
+.ttl b,.ttl small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbtn{margin-left:8px}
+.prog{height:3px;background:var(--line2)}
+.prog i{display:block;height:100%;width:0;background:var(--navy);transition:width .3s ease}
+.kick{color:var(--mut);font-weight:500;font-size:14px;margin:0 0 4px}
+.kick.ed{color:var(--gold);font-weight:600}
+@media(min-width:960px){.kick:not(.ed){display:none}}
+h2{margin:0 0 20px}
+.sub{border:0;padding:0;margin:-12px 0 16px;font-size:15px}
+.fld>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+.fld>span{margin-bottom:6px}
+input.big{height:52px;font-size:18px}
+.ddb{min-height:50px;font-size:17px;padding:11px 42px 11px 14px;line-height:1.45}
+.ddl li{font-size:16px;padding:10px 12px}
+.pick{position:relative;display:flex;align-items:center;gap:10px;height:50px;padding:0 14px;border:1px solid var(--ctl);border-radius:8px;background:#fff;font-size:17px;color:var(--ink);cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.pick .pv{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick .pv.ph{color:#9aa5b3}
+.pick svg{flex:none;color:var(--mut)}
+.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0;font-size:16px;-webkit-appearance:none;appearance:none}
+.pick:focus-within{border-color:var(--navy2);box-shadow:0 0 0 3px rgba(31,74,133,.15)}
+.chip{margin:4px 0 14px}
+#now{margin:2px 0 0;background:#fff;font-weight:500;color:var(--navy2)}
+.stats{margin-bottom:16px}
+.sum{display:grid;gap:16px;align-items:start}
+@media(min-width:760px){.sum{grid-template-columns:minmax(0,1fr) 250px}.side{position:sticky;top:96px}}
+@media(max-width:759px){.side{order:-1}}
+.side{display:flex;flex-direction:column;gap:10px}
+.side .btn{width:100%;height:48px;font-size:16px;padding:0 10px;white-space:nowrap;box-shadow:none}
+.side .savebtn{height:56px;font-size:17px;margin:0;box-shadow:0 4px 12px rgba(31,122,77,.22)}
+.side .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.side .saved{margin:0;font-size:14px;color:var(--mut);text-align:center}
+.side .saved b{color:var(--navy)}
+.side .gh{margin:8px 0 0;padding-top:14px;border-top:1px solid var(--line2);font-size:14px;font-weight:600;color:var(--mut)}
+.side .link{align-self:center;padding:6px 0}
+.paper{margin:0}
+.stage{min-height:0}
+@media(max-width:600px){
+  .stage{padding:18px 14px}h2{font-size:26px;margin-bottom:16px}.side .btn{font-size:15px}
+  .app{padding-bottom:104px}
+  .nav{position:fixed;left:0;right:0;bottom:0;z-index:15;margin:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);border-radius:0;box-shadow:0 -4px 14px rgba(20,50,92,.06)}
+}
 </style>
 </head>
 <body>
 <header class="hd">
   <div class="in">
     <img class="seal" id="logo" alt="ตราสำนักงานสาธารณสุขจังหวัดสุพรรณบุรี" width="50" height="50">
-    <span class="ttl"><b>แบบรายงาน DCIRs</b><small>สำหรับปลัดกระทรวงสาธารณสุข · จังหวัดสุพรรณบุรี เขตสุขภาพที่ 5</small></span>
+    <span class="ttl"><b>แบบรายงาน DCIRs</b><small>สำนักงานสาธารณสุขจังหวัดสุพรรณบุรี</small></span>
     <button type="button" class="cbtn" id="cases" aria-label="เคสที่บันทึกไว้"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v4H4zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg><span>เคสที่บันทึก</span><b id="cn">0</b></button>
-    <div class="clock" aria-live="off"><b id="ck"></b><span id="cd"></span></div>
   </div>
-  <div class="bars" id="bars" aria-hidden="true"></div>
+  <div class="prog" aria-hidden="true"><i id="progi"></i></div>
 </header>
 
 <div class="app">
@@ -219,50 +275,40 @@ input.big{height:56px;font-size:19px}
       <section class="step" data-t="เหตุการณ์">
         <p class="kick"></p>
         <h2>ข้อมูลเหตุการณ์</h2>
-        <p class="sub">เลือกสถานการณ์ ระบุอำเภอและวันที่รายงาน</p>
-        <div class="fld"><span id="ddlab">สรุปสถานการณ์ กรณี</span>
-          <div class="dd" id="dd">
-            <button type="button" class="ddb ph" id="ddb" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ddlab ddb">เลือกสถานการณ์</button>
-            <ul class="ddl" id="ddl" role="listbox" aria-labelledby="ddlab" hidden></ul>
-          </div>
-          <input type="hidden" id="caseSel">
-        </div>
+        <div class="fld"><span class="lab" id="lab-caseSel">สรุปสถานการณ์ กรณี</span><div class="dd" data-dd="caseSel"><button type="button" class="ddb ph" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lab-caseSel">เลือกสถานการณ์</button><ul class="ddl" role="listbox" aria-labelledby="lab-caseSel" hidden></ul></div><input type="hidden" id="caseSel"></div>
         <label class="fld" id="caseOther" hidden><span>ระบุสถานการณ์</span><input id="caseT" placeholder="พิมพ์สถานการณ์"></label>
         <div class="two">
-          <label class="fld"><span>อำเภอ</span><select id="dist"><option value="">เลือกอำเภอ</option></select></label>
-          <label class="fld"><span>วันที่รายงาน</span><input id="rDate" type="date"><small class="hint" id="rDate-h"></small></label>
+          <div class="fld"><span class="lab" id="lab-dist">อำเภอ</span><div class="dd" data-dd="dist"><button type="button" class="ddb ph" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lab-dist">เลือกอำเภอ</button><ul class="ddl" role="listbox" aria-labelledby="lab-dist" hidden></ul></div><input type="hidden" id="dist"></div>
+          <div class="fld"><span class="lab">วันที่รายงาน</span><div class="pick"><span class="pv" data-ph="เลือกวันที่"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><input id="rDate" type="date" aria-label="วันที่รายงาน"></div></div>
         </div>
       </section>
 
       <section class="step" data-t="วันเวลา">
         <p class="kick"></p>
         <h2>วันและเวลาที่เกิดเหตุ</h2>
-        <p class="sub">1. วันที่เกิดเหตุ และเวลา</p>
-        <button type="button" class="chip" id="now"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>ใช้วันและเวลาปัจจุบัน</button>
-        <div class="two" style="margin-top:10px">
-          <label class="fld"><span>วันที่เกิดเหตุ</span><input id="iDate" type="date"><small class="hint" id="iDate-h"></small></label>
-          <label class="fld"><span>เวลา</span><input id="iTime" type="time"><small class="hint"></small></label>
+        <div class="two">
+          <div class="fld"><span class="lab">วันที่เกิดเหตุ</span><div class="pick"><span class="pv" data-ph="เลือกวันที่"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><input id="iDate" type="date" aria-label="วันที่เกิดเหตุ"></div></div>
+          <div class="fld"><span class="lab">เวลา</span><div class="pick"><span class="pv" data-ph="เลือกเวลา"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><input id="iTime" type="time" aria-label="เวลา"></div></div>
         </div>
+        <button type="button" class="chip" id="now"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>ใช้วันและเวลาตอนนี้</button>
       </section>
 
       <section class="step" data-t="สถานที่">
         <p class="kick"></p>
         <h2>สถานที่เกิดเหตุ</h2>
-        <p class="sub">2. ระบุถนน หมู่บ้าน ตำบล หรือจุดสังเกต</p>
-        <label class="fld"><span>สถานที่เกิดเหตุ</span><input class="big" id="place" placeholder="เช่น ถนนสาย 340 หน้าตลาด ต.ท่าระหัด"></label>
+        <label class="fld"><span class="sr">สถานที่เกิดเหตุ</span><input class="big" id="place" placeholder="เช่น ถนนสาย 340 หน้าตลาด ต.ท่าระหัด"></label>
       </section>
 
       <section class="step" data-t="ลักษณะเหตุ">
         <p class="kick"></p>
         <h2>ลักษณะการเกิดเหตุ</h2>
-        <p class="sub">3. ลำดับเหตุการณ์โดยสรุป</p>
-        <label class="fld"><span>ลักษณะการเกิดเหตุ</span><textarea id="nat" placeholder="เกิดอะไร กับใคร อย่างไร"></textarea></label>
+        <label class="fld"><span class="sr">ลักษณะการเกิดเหตุ</span><textarea id="nat" placeholder="เกิดอะไร กับใคร อย่างไร"></textarea></label>
       </section>
 
       <section class="step" data-t="เจ้าหน้าที่">
         <p class="kick"></p>
         <h2>ผลกระทบต่อเจ้าหน้าที่</h2>
-        <p class="sub">4.1 จำนวนผู้ได้รับผลกระทบ แยกชายและหญิง กด + / − หรือพิมพ์ตัวเลข</p>
+        <p class="sub">ใส่จำนวนคน แยกชายและหญิง</p>
         <button type="button" class="chip" data-none="s">ไม่มีผู้ได้รับผลกระทบ</button>
         <div class="grp" id="g-s"></div>
       </section>
@@ -270,7 +316,7 @@ input.big{height:56px;font-size:19px}
       <section class="step" data-t="ประชาชน">
         <p class="kick"></p>
         <h2>ผลกระทบต่อประชาชน</h2>
-        <p class="sub">4.2 จำนวนผู้ได้รับผลกระทบ แยกชายและหญิง</p>
+        <p class="sub">ใส่จำนวนคน แยกชายและหญิง</p>
         <button type="button" class="chip" data-none="p">ไม่มีผู้ได้รับผลกระทบ</button>
         <div class="grp" id="g-p"></div>
       </section>
@@ -278,58 +324,53 @@ input.big{height:56px;font-size:19px}
       <section class="step" data-t="ความเสียหาย">
         <p class="kick"></p>
         <h2>ทรัพย์สินและการช่วยเหลือ</h2>
-        <p class="sub">4.3 ความเสียหายต่อทรัพย์สิน และ 5. การช่วยเหลือเบื้องต้น</p>
-        <label class="fld"><span>4.3 ผลกระทบต่อทรัพย์สิน</span><textarea id="prop" placeholder="เช่น รถพยาบาลเสียหายด้านหน้า"></textarea></label>
-        <label class="fld"><span>5. การช่วยเหลือเบื้องต้น</span><textarea id="aid" placeholder="เช่น ส่งรถกู้ภัยและทีม EMS ไปที่เกิดเหตุ"></textarea></label>
+        <label class="fld"><span>ผลกระทบต่อทรัพย์สิน</span><textarea id="prop" placeholder="เช่น รถพยาบาลเสียหายด้านหน้า"></textarea></label>
+        <label class="fld"><span>การช่วยเหลือเบื้องต้น</span><textarea id="aid" placeholder="เช่น ส่งรถกู้ภัยและทีม EMS ไปที่เกิดเหตุ"></textarea></label>
       </section>
 
       <section class="step" data-t="ข้อเสนอ">
         <p class="kick"></p>
         <h2>ข้อเสนอต่อผู้บริหาร</h2>
-        <p class="sub">6. ข้อเสนอเพื่อให้ผู้บริหารข้อสั่งการ</p>
-        <label class="fld"><span>ข้อเสนอ</span><textarea id="ask" placeholder="เช่น ขอรถพยาบาลสำรองจากอำเภอข้างเคียง"></textarea></label>
+        <label class="fld"><span class="sr">ข้อเสนอเพื่อให้ผู้บริหารข้อสั่งการ</span><textarea id="ask" placeholder="เช่น ขอรถพยาบาลสำรองจากอำเภอข้างเคียง"></textarea></label>
       </section>
 
       <section class="step" data-t="ผู้รายงาน">
         <p class="kick"></p>
-        <h2>ข้อมูลผู้รายงาน</h2>
-        <p class="sub">ระบบจะจำข้อมูลผู้รายงานไว้ในเครื่องนี้ ไม่ต้องกรอกซ้ำในครั้งถัดไป</p>
-        <label class="fld"><span>ชื่อผู้รายงาน</span><input class="big" id="who"></label>
+        <h2>ผู้รายงาน</h2>
+        <p class="sub">กรอกครั้งเดียว ครั้งต่อไประบบจำไว้ให้</p>
+        <label class="fld"><span>ชื่อผู้รายงาน</span><input id="who"></label>
         <div class="two">
           <label class="fld"><span>หน่วยงาน</span><input id="org"></label>
           <label class="fld"><span>เบอร์โทร</span><input id="tel" type="tel" inputmode="tel" placeholder="08x-xxx-xxxx"></label>
         </div>
       </section>
 
-      <section class="step" data-t="ตรวจและส่ง">
+      <section class="step" data-t="ตรวจและบันทึก">
         <p class="kick"></p>
-        <h2>ตรวจสอบและส่งรายงาน</h2>
-        <p class="sub">ข้อมูลเก็บไว้ในเครื่องนี้เท่านั้น จะไม่ถูกส่งออกจนกว่าผู้รายงานจะคัดลอกหรือแชร์เอง</p>
+        <h2>ตรวจสอบรายงาน</h2>
         <div class="stats">
           <div class="stat r"><b id="st-dead">0</b><span>ผู้เสียชีวิต</span></div>
           <div class="stat a"><b id="st-inj">0</b><span>ผู้บาดเจ็บ/ป่วย</span></div>
           <div class="stat"><b id="st-ref">0</b><span>ส่งต่อ (Refer)</span></div>
         </div>
-        <button type="button" class="btn savebtn" id="sv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg><span id="svt">บันทึกเคสนี้ แล้วเริ่มเคสใหม่</span></button>
-        <div class="acts">
-          <button type="button" class="btn" id="cp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>คัดลอกข้อความ</button>
-          <button type="button" class="btn g" id="im"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>บันทึกรูป</button>
-          <button type="button" class="btn g" id="prb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>พิมพ์ / PDF</button>
+        <div class="sum">
+          <div class="paper" id="paper"><div class="sheet" id="sh"></div></div>
+          <aside class="side">
+            <button type="button" class="btn savebtn" id="sv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg><span id="svt">บันทึกเคสนี้ แล้วเริ่มเคสใหม่</span></button>
+            <p class="saved">บันทึกไว้แล้ว <b id="cn2">0</b> เคส</p>
+            <div class="row2"><button type="button" class="btn g" id="cl2">ดูรายการ</button><button type="button" class="btn g" id="xl2">ส่งออก Excel</button></div>
+            <p class="gh">ส่งรายงานนี้</p>
+            <button type="button" class="btn g" id="cp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>คัดลอกข้อความ</button>
+            <div class="row2"><button type="button" class="btn g" id="im">บันทึกรูป</button><button type="button" class="btn g" id="prb">พิมพ์ / PDF</button></div>
+            <button type="button" class="link" id="clr">ล้างเคสนี้โดยไม่บันทึก</button>
+          </aside>
         </div>
-        <div class="cbar">
-          <div class="t"><b>เคสที่บันทึกไว้ <span id="cn2">0</span> เคส</b><small>เก็บในเครื่องนี้ ส่งออกทุกเคสเป็นไฟล์ Excel ได้</small></div>
-          <button type="button" class="btn g" id="cl2">ดูรายการ</button>
-          <button type="button" class="btn g" id="xl2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 13l6 5M15 13l-6 5"/></svg>ส่งออก Excel</button>
-        </div>
-        <div class="paper" id="paper"><div class="sheet" id="sh"></div></div>
-        <button type="button" class="link" id="clr">ล้างเคสนี้โดยไม่บันทึก</button>
       </section>
 
       <div class="nav">
         <button type="button" class="btn g" id="prev">ย้อนกลับ</button>
         <span class="sp"></span>
-        <span class="kbd" id="kbd">กด Enter เพื่อไปต่อ</span>
-        <button type="button" class="btn" id="next">ถัดไป <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button type="button" class="btn" id="next">ถัดไป <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
     </form>
   </main>
@@ -384,7 +425,6 @@ const steps=[...document.querySelectorAll('.step')];
 const N=steps.length;
 
 $('logo').src=LOGO;$('fav').href=LOGO;$('fav2').href=LOGO;
-$('dist').insertAdjacentHTML('beforeend',D.map(d=>`<option>${d}</option>`).join(''));
 const stp=(id,l)=>`<div class="stp"><button type="button" data-t="${id}" data-d="-1" aria-label="ลด ${l}">−</button><input id="${id}" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="${l}"><button type="button" data-t="${id}" data-d="1" aria-label="เพิ่ม ${l}">+</button></div>`;
 for(const [g] of G){
   $('g-'+g).innerHTML='<div class="row hdr" aria-hidden="true"><div></div><span class="cap">ชาย</span><span class="cap">หญิง</span><span class="cap">รวม</span></div>'+R.map(([k,l],i)=>(i==2?'<p class="mini">รายละเอียดผู้ได้รับบาดเจ็บ/ป่วย</p>':'')+
@@ -394,9 +434,7 @@ for(const [g] of G){
     `<div class="tot"><span class="cap">รวม</span><output id="${g}-${k}-t" class="${k=='dead'?'red':''}">0</output></div></div>`).join('')+
     `<p class="warn" id="w-${g}" hidden></p>`;
 }
-$('ddl').innerHTML=CASES.map((c,i)=>`<li role="option" tabindex="-1" data-v="${i}" aria-selected="false">${c}</li>`).join('')+`<li role="option" tabindex="-1" data-v="${OTH}" class="oth" aria-selected="false">อื่น ๆ (พิมพ์ระบุเอง)</li>`;
 $('rail').innerHTML=steps.map((s,i)=>`<li><button type="button" data-go="${i}"><span class="n">${i+1}</span>${s.dataset.t}</button></li>`).join('');
-$('bars').innerHTML='<i></i>'.repeat(N);
 
 const v=id=>$(id).value.trim();
 const n=id=>{const x=parseInt($(id).value,10);return x>0?x:0};
@@ -411,43 +449,46 @@ const tm=()=>v('iTime')?v('iTime')+' น.':'';
 const refL=g=>'Refer ('+(v(g+'-refH')||'รพ.................')+')';
 const anim=(el,c)=>{if(RM)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
 
-function tick(){const d=new Date();$('ck').textContent=`${pad(d.getHours())}:${pad(d.getMinutes())} น.`;$('cd').textContent=`${d.getDate()} ${MS[d.getMonth()]} ${d.getFullYear()+543}`}
-tick();setInterval(tick,1000);
 
-/* ---------- case dropdown ---------- */
-const ddb=$('ddb'),ddl=$('ddl'),opts=()=>[...ddl.children];
-function syncCase(){
-  const sv=$('caseSel').value,oth=sv===OTH;
-  const lab=oth?'อื่น ๆ (พิมพ์ระบุเอง)':(CASES.includes(sv)?sv:'');
-  ddb.textContent=lab||'เลือกสถานการณ์';ddb.classList.toggle('ph',!lab);
-  opts().forEach(li=>li.setAttribute('aria-selected',String((li.dataset.v==OTH?OTH:CASES[+li.dataset.v])===sv)));
-  $('caseOther').hidden=!oth;
+/* ---------- dropdowns ---------- */
+const DDS=[];
+function makeDD(key,items,ph,other,onPick){
+  const root=document.querySelector(`[data-dd="${key}"]`),btn=root.querySelector('.ddb'),list=root.querySelector('.ddl'),inp=$(key);
+  list.innerHTML=items.map((t,i)=>`<li role="option" tabindex="-1" data-i="${i}" aria-selected="false">${esc(t)}</li>`).join('')+(other?`<li role="option" tabindex="-1" data-i="o" class="oth" aria-selected="false">${esc(other)}</li>`:'');
+  const opts=()=>[...list.children],valOf=li=>li.dataset.i=='o'?OTH:items[+li.dataset.i];
+  const dd={btn,
+    sync(){const v=inp.value,lab=v===OTH&&other?other:(items.includes(v)?v:'');btn.textContent=lab||ph;btn.classList.toggle('ph',!lab);opts().forEach(li=>li.setAttribute('aria-selected',String(valOf(li)===v)))},
+    open(on){
+      if(on)DDS.forEach(d=>{if(d!==dd)d.open(false)});
+      list.hidden=!on;btn.setAttribute('aria-expanded',String(on));root.closest('.step').classList.toggle('ddup',on);
+      if(on){list.style.maxHeight=Math.max(220,Math.min(460,innerHeight-list.getBoundingClientRect().top-12))+'px';const s=opts().find(li=>li.getAttribute('aria-selected')=='true')||opts()[0];setTimeout(()=>s.focus({preventScroll:true}),0)}
+    },
+    isOpen:()=>!list.hidden
+  };
+  const pick=li=>{inp.value=valOf(li);dd.sync();dd.open(false);if(onPick)onPick(inp.value);else btn.focus();upd()};
+  btn.onclick=()=>dd.open(list.hidden);
+  btn.onkeydown=e=>{if(e.key=='ArrowDown'){e.preventDefault();dd.open(true)}};
+  list.onclick=e=>{const li=e.target.closest('li');if(li)pick(li)};
+  list.onkeydown=e=>{
+    const L=opts(),i=L.indexOf(document.activeElement);
+    if(e.key=='ArrowDown'){e.preventDefault();L[Math.min(L.length-1,i+1)].focus()}
+    else if(e.key=='ArrowUp'){e.preventDefault();L[Math.max(0,i-1)].focus()}
+    else if(e.key=='Enter'||e.key==' '){e.preventDefault();if(i>=0)pick(L[i])}
+    else if(e.key=='Escape'||e.key=='Tab'){dd.open(false);if(e.key=='Escape')btn.focus()}
+  };
+  DDS.push(dd);return dd;
 }
-function ddOpen(on){
-  ddl.hidden=!on;ddb.setAttribute('aria-expanded',String(on));
-  ddb.closest('.step').classList.toggle('ddup',on);
-  if(on){
-    const s=opts().find(li=>li.getAttribute('aria-selected')=='true')||opts()[0];
-    ddl.style.maxHeight=Math.max(240,Math.min(520,innerHeight-ddl.getBoundingClientRect().top-12))+'px';
-    setTimeout(()=>s.focus({preventScroll:true}),0);
-  }
-}
-function ddPick(li){
-  const val=li.dataset.v==OTH?OTH:CASES[+li.dataset.v];
-  $('caseSel').value=val;syncCase();ddOpen(false);upd();
-  if(val===OTH)setTimeout(()=>$('caseT').focus(),50);else ddb.focus();
-}
-ddb.onclick=()=>ddOpen(ddl.hidden);
-ddl.onclick=e=>{const li=e.target.closest('li');if(li)ddPick(li)};
-ddl.onkeydown=e=>{
-  const L=opts(),i=L.indexOf(document.activeElement);
-  if(e.key=='ArrowDown'){e.preventDefault();L[Math.min(L.length-1,i+1)].focus()}
-  else if(e.key=='ArrowUp'){e.preventDefault();L[Math.max(0,i-1)].focus()}
-  else if(e.key=='Enter'||e.key==' '){e.preventDefault();if(i>=0)ddPick(L[i])}
-  else if(e.key=='Escape'||e.key=='Tab'){ddOpen(false);if(e.key=='Escape')ddb.focus()}
-};
-ddb.onkeydown=e=>{if(e.key=='ArrowDown'){e.preventDefault();ddOpen(true)}};
-document.addEventListener('click',e=>{if(!ddl.hidden&&!e.target.closest('#dd'))ddOpen(false)});
+const closeDD=()=>DDS.forEach(d=>{if(d.isOpen())d.open(false)});
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeDD()});
+function syncCase(){ddCase.sync();$('caseOther').hidden=$('caseSel').value!==OTH}
+const ddCase=makeDD('caseSel',CASES,'เลือกสถานการณ์','อื่น ๆ (พิมพ์ระบุเอง)',val=>{syncCase();if(val===OTH)setTimeout(()=>$('caseT').focus(),50);else ddCase.btn.focus()});
+const ddDist=makeDD('dist',D,'เลือกอำเภอ',null,null);
+
+/* ---------- date and time ---------- */
+const picks=[...document.querySelectorAll('.pick')];
+function syncPick(){picks.forEach(p=>{const i=p.querySelector('input'),pv=p.querySelector('.pv'),t=i.type=='date'?thd(i.value):(i.value?i.value+' น.':'');pv.textContent=t||pv.dataset.ph;pv.classList.toggle('ph',!t)})}
+picks.forEach(p=>{const i=p.querySelector('input');i.addEventListener('click',()=>{try{i.showPicker()}catch(e){}});i.addEventListener('change',()=>{syncPick();upd()})});
+function syncAll(){syncCase();ddDist.sync();syncPick()}
 
 /* ---------- counts, text, sheet, image ---------- */
 function counts(){
@@ -566,7 +607,7 @@ function load(o){
   for(const id of ids())$(id).value=o[id]??'';
   if(!$('caseSel').value&&$('caseT').value)$('caseSel').value=OTH;
   if(!$('rDate').value)$('rDate').value=today();
-  syncCase();
+  syncAll();
 }
 let memCases=[];
 function getCases(){try{const s=localStorage.getItem(CK);return s?JSON.parse(s):memCases}catch(e){return memCases}}
@@ -587,7 +628,7 @@ function upd(){
     const o=c[g],d=o.dc[2]+o.adm[2]+o.obs[2]+o.ref[2],w=$('w-'+g);
     if(d&&d!=o.inj[2]){w.hidden=false;w.textContent=`D/C + Admit + Observe + Refer รวม ${d} คน แต่ผู้ได้รับบาดเจ็บ/ป่วยรวม ${o.inj[2]} คน`}else w.hidden=true;
   }
-  $('rDate-h').textContent=thd(v('rDate'));$('iDate-h').textContent=thd(v('iDate'));
+  syncPick();
   if(cur==N-1)summary(c);
   save();
   return c;
@@ -608,20 +649,19 @@ let cur=0,maxI=0,editId=null;
 function editNo(){const i=getCases().findIndex(x=>x.id==editId);return i<0?0:i+1}
 function go(i,back){
   i=Math.max(0,Math.min(N-1,i));
-  ddOpen(false);
+  closeDD();
   steps.forEach((s,j)=>{s.classList.toggle('on',j==i);s.classList.toggle('bk',j==i&&!!back)});
   if(!RM&&steps[i]){steps[i].style.animation='none';void steps[i].offsetWidth;steps[i].style.animation=''}
   cur=i;maxI=Math.max(maxI,i);
   const en=editId?editNo():0;
-  steps[i].querySelector('.kick').textContent=`ขั้นตอนที่ ${i+1} จาก ${N}`+(en?` · กำลังแก้ไขเคสที่ ${en}`:'');
+  const kk=steps[i].querySelector('.kick');kk.textContent=`ขั้นตอนที่ ${i+1} จาก ${N}`+(en?` · กำลังแก้ไขเคสที่ ${en}`:'');kk.classList.toggle('ed',!!en);
   [...$('rail').children].forEach((li,j)=>{li.classList.toggle('on',j==i);li.classList.toggle('d',j<maxI&&j!=i)});
-  [...$('bars').children].forEach((b,j)=>b.classList.toggle('d',j<=i));
+  $('progi').style.width=((i+1)/N*100)+'%';
   $('prev').style.display=i?'':'none';
   $('next').style.display=i==N-1?'none':'';
-  $('kbd').style.display=i==N-1?'none':'';
   $('next').firstChild.textContent=i==N-2?'ตรวจรายงาน ':'ถัดไป ';
   if(i==N-1)summary();
-  window.scrollTo({top:0,behavior:RM?'auto':'smooth'});
+  window.scrollTo(0,0);
   const first=steps[i].querySelector('input:not([type=hidden]),select,textarea,.ddb');
   if(first&&matchMedia('(pointer:fine)').matches)setTimeout(()=>first.focus({preventScroll:true}),350);
   save();
@@ -629,7 +669,7 @@ function go(i,back){
 $('next').onclick=()=>go(cur+1);
 $('prev').onclick=()=>go(cur-1,true);
 $('rail').onclick=e=>{const b=e.target.closest('[data-go]');if(b){const i=+b.dataset.go;go(i,i<cur)}};
-f.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.tagName!='TEXTAREA'&&!e.target.closest('.stp button')&&!e.target.closest('#dd')){e.preventDefault();if(cur<N-1)go(cur+1)}});
+f.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.tagName!='TEXTAREA'&&!e.target.closest('.stp button')&&!e.target.closest('.dd')){e.preventDefault();if(cur<N-1)go(cur+1)}});
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-d]');
@@ -730,7 +770,7 @@ const openCm=()=>{renderCases();$('cm').hidden=false;$('cmc').focus()};
 const closeCm=()=>{$('cm').hidden=true};
 $('cases').onclick=openCm;$('cl2').onclick=openCm;$('cmc').onclick=closeCm;
 $('cm').onclick=e=>{if(e.target===$('cm'))closeCm()};
-document.addEventListener('keydown',e=>{if(e.key=='Escape'){if(!$('ov').hidden)closeOv();if(!$('cm').hidden)closeCm();if(!ddl.hidden){ddOpen(false);ddb.focus()}}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){if(!$('ov').hidden)closeOv();if(!$('cm').hidden)closeCm();closeDD();}});
 const delArm={};
 $('clist').onclick=e=>{
   const ob=e.target.closest('[data-open]'),db=e.target.closest('[data-del]');
