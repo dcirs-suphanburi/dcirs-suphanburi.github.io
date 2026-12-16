@@ -219,6 +219,9 @@ input.big{height:56px;font-size:19px}
 .ttl{flex:1;min-width:0}
 .ttl b,.ttl small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cbtn{margin-left:8px}
+a.cbtn{text-decoration:none}
+@media(max-width:560px){.hd .in{gap:10px}.ttl b{font-size:16px}.ttl small{font-size:12.5px}.cbtn{padding:0 9px;margin-left:0}.cbtn b{min-width:20px;padding:0 5px}}
+.side .dl2{display:block;text-align:center;font-size:14px;font-weight:600;color:var(--navy2);margin-top:2px}
 .prog{height:3px;background:var(--line2)}
 .prog i{display:block;height:100%;width:0;background:var(--navy);transition:width .3s ease}
 .kick{color:var(--mut);font-weight:500;font-size:14px;margin:0 0 4px}
@@ -265,6 +268,7 @@ input.big{height:52px;font-size:18px}
   <div class="in">
     <img class="seal" id="logo" alt="ตราสำนักงานสาธารณสุขจังหวัดสุพรรณบุรี" width="50" height="50">
     <span class="ttl"><b>แบบรายงาน DCIRs</b><small>สำนักงานสาธารณสุขจังหวัดสุพรรณบุรี</small></span>
+    <a class="cbtn dsh" href="dashboard.html" title="แดชบอร์ดสรุปยอดรายงาน" aria-label="แดชบอร์ดสรุปยอดรายงาน"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>แดชบอร์ด</span></a>
     <button type="button" class="cbtn" id="cases" aria-label="เคสที่บันทึกไว้"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v4H4zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg><span>เคสที่บันทึก</span><b id="cn">0</b></button>
   </div>
   <div class="prog" aria-hidden="true"><i id="progi"></i></div>
@@ -367,6 +371,7 @@ input.big{height:52px;font-size:18px}
             <button type="button" class="btn g" id="cp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>คัดลอกข้อความ</button>
             <div class="row2"><button type="button" class="btn g" id="im">บันทึกรูป</button><button type="button" class="btn g" id="prb">พิมพ์ / PDF</button></div>
             <button type="button" class="link" id="clr">ล้างเคสนี้โดยไม่บันทึก</button>
+            <a class="dl2" href="dashboard.html">ดูแดชบอร์ดสรุปยอดทั้งจังหวัด</a>
           </aside>
         </div>
       </section>
