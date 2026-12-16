@@ -194,6 +194,10 @@ input.big{height:56px;font-size:19px}
 .clist .t small{color:var(--mut);font-size:13px}
 .clist .btn{height:38px;font-size:14px;padding:0 12px;box-shadow:none}
 .clist .del{color:var(--red)}
+.sy{display:inline-block;font-size:12.5px;font-weight:600;border-radius:5px;padding:0 7px;margin-left:6px;vertical-align:1px}
+.sy.ok{background:#e6f3ec;color:#1f7a4d}
+.sy.wait{background:#fbf3df;color:#8a6a12}
+.dlink{display:inline-block;margin-top:2px;color:var(--navy2);font-size:14px;font-weight:600}
 .empty{padding:22px 16px;color:var(--mut);text-align:center;font-size:15px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{@page{size:A4;margin:10mm}html,body{background:#fff}body>*:not(#pr){display:none!important}#pr{display:block}#pr .sheet{width:auto;padding:0}}
@@ -391,7 +395,7 @@ input.big{height:52px;font-size:18px}
 <div class="ov" id="cm" hidden>
   <div class="box wide" role="dialog" aria-modal="true" aria-labelledby="cmt">
     <b id="cmt">เคสที่บันทึกไว้</b>
-    <p class="note">เคสเก็บอยู่ในเครื่องนี้เท่านั้น ควรส่งออก Excel เก็บไว้เป็นระยะ</p>
+    <p class="note">เคสที่บันทึกจะถูกส่งเข้าระบบกลางของ สสจ.สุพรรณบุรี ให้อัตโนมัติ การลบในหน้านี้ลบเฉพาะในเครื่องนี้<br><a class="dlink" href="dashboard.html">ดูแดชบอร์ดสรุปยอดรายงาน</a></p>
     <ol class="clist" id="clist"></ol>
     <div class="acts">
       <button type="button" class="btn" id="xl">ส่งออก Excel</button>
@@ -415,6 +419,7 @@ let LOGOB=null;const logoBytes=()=>LOGOB||(LOGOB=Uint8Array.from(atob(LOGO.split
 const R=[['dead','ผู้เสียชีวิต'],['inj','ผู้ได้รับบาดเจ็บ/ป่วย'],['dc','D/C'],['adm','Admit'],['obs','Observe'],['ref','Refer']];
 const G=[['s','4.1 ผลกระทบเจ้าหน้าที่'],['p','4.2 ผลกระทบต่อประชาชน']];
 const KEEP=['dist','who','org','tel'];
+const API='https://script.google.com/macros/s/AKfycbwp4hGFs1ugunHhHcHSx_0XicecLAJINGpqz8HX7UP1ydB0Mh-F26Fns4qbGKCdVNUNBg/exec';
 const KEY='dcirs-v1',SKEY='dcirs-step',CK='dcirs-cases',EK='dcirs-edit';
 const XT='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -750,7 +755,7 @@ function renderCases(){
   $('svt').textContent=editId&&editNo()?`บันทึกการแก้ไขเคสที่ ${editNo()} แล้วเริ่มเคสใหม่`:'บันทึกเคสนี้ แล้วเริ่มเคสใหม่';
   $('clist').innerHTML=n?L.map((x,i)=>{
     const o=x.d||{},c=caseOf(o)||'ไม่ได้ระบุสถานการณ์',dt=thd(o.iDate||o.rDate);
-    return `<li style="animation-delay:${Math.min(i,12)*30}ms"><div class="t"><b>เคสที่ ${i+1} · ${esc(c)}</b><small>${esc([dt,o.iTime?o.iTime+' น.':'',o.dist?'อ.'+o.dist:''].filter(Boolean).join(' · '))} · บันทึก ${esc(x.at||'')}</small></div>`+
+    return `<li style="animation-delay:${Math.min(i,12)*30}ms"><div class="t"><b>เคสที่ ${i+1} · ${esc(c)}${API.startsWith('https')?(x.sync?'<span class="sy ok">ส่งเข้าระบบแล้ว</span>':'<span class="sy wait">รอส่งเข้าระบบ</span>'):''}</b><small>${esc([dt,o.iTime?o.iTime+' น.':'',o.dist?'อ.'+o.dist:''].filter(Boolean).join(' · '))} · บันทึก ${esc(x.at||'')}</small></div>`+
       `<button type="button" class="btn g" data-open="${esc(x.id)}">เปิดแก้ไข</button><button type="button" class="btn g del" data-del="${esc(x.id)}">ลบ</button></li>`;
   }).join(''):'<li class="empty">ยังไม่มีเคสที่บันทึกไว้ กรอกให้ครบแล้วกด “บันทึกเคสนี้” ในขั้นตอนสุดท้าย</li>';
   const XF=typeof File=='function'?new File([new Uint8Array(1)],'a.xlsx',{type:XT}):null;
@@ -761,10 +766,13 @@ $('sv').onclick=()=>{
   const L=getCases(),d=state(),stamp=nowTh();
   const ex=editId?L.find(x=>x.id==editId):null;
   let no;
-  if(ex){ex.d=d;ex.at=stamp;no=L.indexOf(ex)+1}else{L.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:stamp,d});no=L.length}
+  if(ex){ex.d=d;ex.at=stamp;ex.v=(ex.v||0)+1;ex.sync=0;no=L.indexOf(ex)+1}else{L.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:stamp,d,v:1,sync:0});no=L.length}
   setCases(L);
   freshCase();renderCases();
-  say(ex?`บันทึกการแก้ไขเคสที่ ${no} แล้ว`:`บันทึกเป็นเคสที่ ${no} แล้ว เริ่มเคสใหม่ได้เลย`);
+  const msg=ex?`บันทึกการแก้ไขเคสที่ ${no} แล้ว`:`บันทึกเป็นเคสที่ ${no} แล้ว`;
+  if(!API.startsWith('https')){say(msg+' เริ่มเคสใหม่ได้เลย');return}
+  say(msg+' กำลังส่งเข้าระบบ…');
+  pushAll().then(r=>{if(r.fail)say((ex?`บันทึกการแก้ไขเคสที่ ${no}`:`บันทึกเคสที่ ${no}`)+' ไว้ในเครื่องแล้ว แต่ยังส่งเข้าระบบไม่ได้ จะส่งให้เองเมื่อมีเน็ต');else if(r.sent)say(msg+' และส่งเข้าระบบแล้ว')});
 };
 const openCm=()=>{renderCases();$('cm').hidden=false;$('cmc').focus()};
 const closeCm=()=>{$('cm').hidden=true};
@@ -791,6 +799,33 @@ $('clist').onclick=e=>{
     say(`ลบเคสที่ ${i+1} แล้ว`,()=>{const L2=getCases();L2.splice(i,0,gone);setCases(L2);renderCases();say('กู้เคสคืนแล้ว')});
   }
 };
+
+/* ---------- send to the central sheet ---------- */
+function payload(x){
+  const r=rec(x.d||{}),g=k=>{const c=r.c[k];return [c.dead[0],c.dead[1],c.dead[2],c.inj[0],c.inj[1],c.inj[2],c.dc[2],c.adm[2],c.obs[2],c.ref[2],r.refH[k]]};
+  return {action:'save',id:x.id,at:x.at||'',rDate:r.rDate,rDateTh:thd(r.rDate),iDate:r.iDate,iDateTh:thd(r.iDate),iTime:r.iTime,dist:r.dist,caseT:r.caseT,place:r.place,nat:r.nat,s:g('s'),p:g('p'),prop:r.prop,aid:r.aid,ask:r.ask,who:r.who,org:r.org,tel:r.tel};
+}
+let pushing=null;
+function pushAll(){
+  if(!API.startsWith('https'))return Promise.resolve({sent:0,fail:0});
+  if(pushing)return pushing;
+  pushing=(async()=>{
+    let sent=0,fail=0;
+    for(const x of getCases().filter(c=>!c.sync)){
+      try{
+        const res=await fetch(API,{method:'POST',body:JSON.stringify(payload(x))});
+        const j=await res.json();if(!j.ok)throw new Error(j.err||'err');
+        const L=getCases(),y=L.find(c=>c.id==x.id);if(y&&(y.v||0)==(x.v||0)){y.sync=1;setCases(L)}
+        sent++;
+      }catch(e){fail++;break}
+    }
+    renderCases();
+    return {sent,fail};
+  })().finally(()=>{pushing=null});
+  return pushing;
+}
+addEventListener('online',()=>pushAll());
+setInterval(()=>{if(getCases().some(c=>!c.sync))pushAll()},60000);
 
 /* ---------- Excel (.xlsx, no library) ---------- */
 const CRC=(()=>{const t=new Uint32Array(256);for(let k=0;k<256;k++){let c=k;for(let j=0;j<8;j++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[k]=c>>>0}return t})();
@@ -939,6 +974,7 @@ load(saved||{});
 if(editId&&!getCases().some(x=>x.id==editId))editId=null;
 maxI=si;
 upd();go(si);renderCases();
+pushAll();
 }
 </script>
 </body>
