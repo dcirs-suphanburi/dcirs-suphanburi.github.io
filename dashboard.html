@@ -222,7 +222,7 @@ button{font:inherit}
       <button type="button" class="btn g sm more" id="more" hidden>ดูเพิ่ม</button>
     </section>
 
-    <p class="foot"><button type="button" class="link" id="out">ออกจากแดชบอร์ดในเครื่องนี้</button></p>
+    <p class="foot" hidden><button type="button" class="link" id="out">ออกจากแดชบอร์ดในเครื่องนี้</button></p>
   </div>
 </main>
 <div class="tip" id="tip" role="tooltip" hidden></div>
@@ -249,7 +249,8 @@ let rows=[],sheetUrl='',period='fy',dist='',shown=20,busy=false;
 try{const s=JSON.parse(localStorage.getItem('dcirs-dash-f')||'{}');if(s.p)period=s.p;if(s.d!=null)dist=s.d}catch(e){}
 
 /* ---------- data ---------- */
-const getPin=()=>{try{return localStorage.getItem(PK)||''}catch(e){return ''}};
+const OPEN='370012';
+const getPin=()=>{try{return localStorage.getItem(PK)||OPEN}catch(e){return OPEN}};
 const setPin=p=>{try{p?localStorage.setItem(PK,p):localStorage.removeItem(PK)}catch(e){}};
 async function fetchRows(pin){
   const r=await fetch(API,{method:'POST',body:JSON.stringify({action:'list',pin})});
